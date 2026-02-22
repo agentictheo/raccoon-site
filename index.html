@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Waschbär — Modern & Minimal</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: #e2e8f0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .container {
+            max-width: 600px;
+            width: 90%;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #60a5fa, #34d399);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 700;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            color: #94a3b8;
+            margin-bottom: 3rem;
+            font-weight: 300;
+        }
+
+        .raccoon-container {
+            position: relative;
+            height: 300px;
+            margin: 3rem 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .raccoon {
+            width: 200px;
+            height: 200px;
+            position: relative;
+            animation: bounce 3s ease-in-out infinite;
+        }
+
+        /* Waschbär SVG mit CSS Animationen */
+        .raccoon svg {
+            width: 100%;
+            height: 100%;
+            filter: drop-shadow(0 10px 30px rgba(96, 165, 250, 0.3));
+        }
+
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        .raccoon-eyes {
+            animation: blink 4s ease-in-out infinite;
+        }
+
+        @keyframes blink {
+            0%, 10%, 20%, 100% {
+                transform: scaleY(1);
+            }
+            5%, 15% {
+                transform: scaleY(0.1);
+            }
+        }
+
+        .raccoon-paw-left {
+            animation: wave-left 2s ease-in-out infinite;
+            transform-origin: 20% 30%;
+        }
+
+        @keyframes wave-left {
+            0%, 100% {
+                transform: rotate(-10deg);
+            }
+            50% {
+                transform: rotate(30deg);
+            }
+        }
+
+        .raccoon-paw-right {
+            animation: wave-right 2s ease-in-out infinite 0.5s;
+            transform-origin: 80% 30%;
+        }
+
+        @keyframes wave-right {
+            0%, 100% {
+                transform: rotate(10deg);
+            }
+            50% {
+                transform: rotate(-30deg);
+            }
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 0.5rem;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #60a5fa, #34d399);
+            color: #0f172a;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(96, 165, 250, 0.4);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: #60a5fa;
+            border: 2px solid #60a5fa;
+        }
+
+        .btn-secondary:hover {
+            background: #60a5fa;
+            color: #0f172a;
+            transform: translateY(-2px);
+        }
+
+        footer {
+            margin-top: 4rem;
+            font-size: 0.9rem;
+            color: #64748b;
+        }
+
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+            .raccoon {
+                width: 150px;
+                height: 150px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🦝</h1>
+        <h2 style="font-size: 2rem; margin-bottom: 0.5rem;">Waschbär</h2>
+        <p class="subtitle">Modern. Minimal. Animated.</p>
+
+        <div class="raccoon-container">
+            <div class="raccoon">
+                <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Body -->
+                    <ellipse cx="100" cy="120" rx="60" ry="70" fill="#4a5568"/>
+                    
+                    <!-- Head -->
+                    <circle cx="100" cy="70" r="50" fill="#4a5568"/>
+                    
+                    <!-- Ears -->
+                    <circle cx="70" cy="30" r="18" fill="#4a5568"/>
+                    <circle cx="130" cy="30" r="18" fill="#4a5568"/>
+                    <circle cx="70" cy="30" r="10" fill="#e2e8f0"/>
+                    <circle cx="130" cy="30" r="10" fill="#e2e8f0"/>
+                    
+                    <!-- Face mask (black) -->
+                    <ellipse cx="100" cy="70" rx="40" ry="35" fill="#1a202c"/>
+                    
+                    <!-- Eyes -->
+                    <g class="raccoon-eyes">
+                        <circle cx="85" cy="60" r="8" fill="#e2e8f0"/>
+                        <circle cx="115" cy="60" r="8" fill="#e2e8f0"/>
+                        <circle cx="85" cy="60" r="5" fill="#000"/>
+                        <circle cx="115" cy="60" r="5" fill="#000"/>
+                    </g>
+                    
+                    <!-- Nose -->
+                    <ellipse cx="100" cy="75" rx="6" ry="5" fill="#000"/>
+                    
+                    <!-- Mouth -->
+                    <path d="M 100 75 Q 95 85 90 83" stroke="#000" stroke-width="2" fill="none"/>
+                    <path d="M 100 75 Q 105 85 110 83" stroke="#000" stroke-width="2" fill="none"/>
+                    
+                    <!-- Left Paw (waving) -->
+                    <g class="raccoon-paw-left">
+                        <ellipse cx="60" cy="110" rx="15" ry="25" fill="#4a5568"/>
+                        <circle cx="55" cy="135" r="10" fill="#2d3748"/>
+                    </g>
+                    
+                    <!-- Right Paw (waving) -->
+                    <g class="raccoon-paw-right">
+                        <ellipse cx="140" cy="110" rx="15" ry="25" fill="#4a5568"/>
+                        <circle cx="145" cy="135" r="10" fill="#2d3748"/>
+                    </g>
+                    
+                    <!-- Tail stripes -->
+                    <ellipse cx="100" cy="180" rx="20" ry="30" fill="#2d3748"/>
+                    <ellipse cx="100" cy="165" rx="20" ry="15" fill="#4a5568"/>
+                </svg>
+            </div>
+        </div>
+
+        <div class="cta-buttons">
+            <button class="btn btn-primary" onclick="alert('Waschbär sagt: Hallo! 🦝')">Sag Hallo</button>
+            <button class="btn btn-secondary" onclick="window.location.href='#'">Mehr erfahren</button>
+        </div>
+
+        <footer>
+            <p>Erstellt mit ❤️ und Waschbär-Energie</p>
+        </footer>
+    </div>
+</body>
+</html>
